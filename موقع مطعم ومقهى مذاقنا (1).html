@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مذاقنا | مطعم ومقهى</title>
+    <!-- استدعاء خط Cairo من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- استدعاء Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- استدعاء أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#fff7ed',
+                            100: '#ffedd5',
+                            500: '#f97316',
+                            600: '#ea580c',
+                            700: '#c2410c',
+                            900: '#7c2d12',
+                        },
+                        dark: {
+                            800: '#1f2937',
+                            900: '#111827',
+                            950: '#0b0f19',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-cairo bg-dark-950 text-gray-100 antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- الهيدر (Header) -->
+    <header class="fixed top-0 left-0 right-0 z-40 bg-dark-900/90 backdrop-blur-md border-b border-gray-800 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- الشعار -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center shadow-lg shadow-brand-500/20 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-utensils text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-2xl font-extrabold text-white tracking-wide">مذاق<span class="text-brand-500">نا</span></span>
+                        <span class="block text-[10px] text-gray-400 -mt-1">مطعم ومقهى</span>
+                    </div>
+                </a>
+
+                <!-- روابط التنقل (للكمبيوتر) -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#home" class="text-sm font-semibold text-white hover:text-brand-500 transition-colors">الرئيسية</a>
+                    <a href="#menu" class="text-sm font-semibold text-gray-300 hover:text-brand-500 transition-colors">المنيو</a>
+                    <a href="#about" class="text-sm font-semibold text-gray-300 hover:text-brand-500 transition-colors">عن المطعم</a>
+                    <a href="#contact" class="text-sm font-semibold text-gray-300 hover:text-brand-500 transition-colors">تواصل معنا</a>
+                </nav>
+
+                <!-- أزرار الإجراءات -->
+                <div class="flex items-center gap-3">
+                    <!-- زر سلة المشتريات -->
+                    <button id="cart-btn" class="relative p-3 rounded-xl bg-dark-800 hover:bg-gray-700 text-white border border-gray-700 transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500" aria-label="سلة المشتريات">
+                        <i class="fa-solid fa-bag-shopping text-lg"></i>
+                        <span id="cart-count" class="absolute -top-1.5 -right-1.5 bg-brand-600 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-md">0</span>
+                    </button>
+
+                    <!-- زر القائمة للموبايل -->
+                    <button id="mobile-menu-btn" class="md:hidden p-3 rounded-xl bg-dark-800 hover:bg-gray-700 text-white border border-gray-700 transition-colors" aria-label="القائمة">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- قائمة الموبايل المنسدلة -->
+        <div id="mobile-menu" class="hidden md:hidden bg-dark-900 border-b border-gray-800 px-4 pt-2 pb-4 space-y-2">
+            <a href="#home" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-white bg-dark-800">الرئيسية</a>
+            <a href="#menu" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-gray-300 hover:bg-dark-800 hover:text-white transition-colors">المنيو</a>
+            <a href="#about" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-gray-300 hover:bg-dark-800 hover:text-white transition-colors">عن المطعم</a>
+            <a href="#contact" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-gray-300 hover:bg-dark-800 hover:text-white transition-colors">تواصل معنا</a>
+        </div>
+    </header>
+
+    <!-- القسم الرئيسي (Hero Section) -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+        <!-- صورة الخلفية مع تدرج داكن -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1920&q=80" 
+                 onerror="this.src='https://placehold.co/1920x1080/111827/ea580c?text=Mazaqna+Restaurant'" 
+                 alt="أطباق مذاقنا الشهية" 
+                 class="w-full h-full object-cover object-center scale-105">
+            <div class="absolute inset-0 bg-gradient-to-t from-dark-950 via-dark-950/75 to-dark-900/60"></div>
+        </div>
+
+        <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-500/20 border border-brand-500/40 text-brand-500 text-sm font-bold mb-6 backdrop-blur-sm">
+                <i class="fa-solid fa-fire"></i> طعم أصيل وجودة لا تُضاهى
+            </span>
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold text-white leading-tight mb-6">
+                أشهى المأكولات والمشروبات <br class="hidden sm:block"> في مكان واحد.. <span class="text-brand-500">مذاقنا</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-gray-300 mb-10 max-w-2xl mx-auto leading-relaxed">
+                نقدم لك تجربة طعام استثنائية تجمع بين المشويات الطازجة، البرجر الفاخر، البيتزا الإيطالية، وأرقى أنواع القهوة والمشروبات.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#menu" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-bold text-lg shadow-lg shadow-brand-600/30 transition-all hover:-translate-y-1 flex items-center justify-center gap-2">
+                    <span>تصفح المنيو</span>
+                    <i class="fa-solid fa-arrow-left"></i>
+                </a>
+                <a href="#contact" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-dark-800/80 hover:bg-dark-800 text-white font-bold text-lg border border-gray-700 backdrop-blur-sm transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-location-dot text-brand-500"></i>
+                    <span>موقعنا وساعات العمل</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المنيو التفاعلي (Menu Section) -->
+    <section id="menu" class="py-20 bg-dark-950 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-brand-500 font-bold text-sm tracking-wider uppercase">قائمة الطعام</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2 mb-4">اكتشف أطباقنا الشهية</h2>
+                <p class="text-gray-400 max-w-xl mx-auto">اختر من بين تشكيلتنا المتنوعة المحضرة يومياً بأجود المكونات الطازجة.</p>
+            </div>
+
+            <!-- أزرار تصفية الأقسام -->
+            <div id="category-filters" class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-12">
+                <!-- يتم توليد الأزرار بواسطة JavaScript -->
+            </div>
+
+            <!-- شبكة المنتجات -->
+            <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                <!-- يتم توليد بطاقات المنتجات بواسطة JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم عن المطعم (About Section) -->
+    <section id="about" class="py-20 bg-dark-900 border-y border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="relative">
+                    <div class="aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl border border-gray-800">
+                        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1000&q=80" 
+                             onerror="this.src='https://placehold.co/800x600/1f2937/ea580c?text=About+Mazaqna'" 
+                             alt="داخل مطعم مذاقنا" 
+                             class="w-full h-full object-cover">
+                    </div>
+                    <!-- بطاقة عائمة -->
+                    <div class="hidden sm:flex items-center gap-4 bg-dark-950/95 backdrop-blur-md border border-gray-800 p-4 rounded-2xl shadow-xl absolute -bottom-6 -left-6">
+                        <div class="w-12 h-12 rounded-xl bg-brand-600/20 text-brand-500 flex items-center justify-center text-2xl">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <div>
+                            <p class="text-white font-bold text-lg">+10 سنوات</p>
+                            <p class="text-gray-400 text-xs">من الخبرة في عالم الطهي</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <span class="text-brand-500 font-bold text-sm">عن مذاقنا</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2 mb-6">شغفنا هو تقديم طعام يجمع الأحباء</h2>
+                    <p class="text-gray-300 leading-relaxed mb-6">
+                        في مطعم ومقهى "مذاقنا"، نؤمن بأن كل وجبة هي قصة تستحق أن تُروى. نختار لحومنا وخضرواتنا بعناية فائقة يومياً، ونمزج التوابل الشرقية والغربية بلمسة شيفاتنا الخاصة لنقدم لك مذاقاً لا يُنسى في أجواء دافئة وعصرية.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4 mb-8">
+                        <div class="bg-dark-800/60 border border-gray-700/60 p-4 rounded-2xl">
+                            <i class="fa-solid fa-leaf text-brand-500 text-2xl mb-2"></i>
+                            <h3 class="text-white font-bold mb-1">مكونات طازجة</h3>
+                            <p class="text-gray-400 text-xs">نستخدم منتجات محلية وطازجة يومياً.</p>
+                        </div>
+                        <div class="bg-dark-800/60 border border-gray-700/60 p-4 rounded-2xl">
+                            <i class="fa-solid fa-motorcycle text-brand-500 text-2xl mb-2"></i>
+                            <h3 class="text-white font-bold mb-1">توصيل سريع</h3>
+                            <p class="text-gray-400 text-xs">طلبك يصلك ساخناً أينما كنت.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم تواصل معنا (Contact Section) -->
+    <section id="contact" class="py-20 bg-dark-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-brand-500 font-bold text-sm">تواصل معنا</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">يسعدنا دائماً استقبالكم</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- العنوان -->
+                <div class="bg-dark-900 border border-gray-800 rounded-2xl p-6 text-center hover:border-brand-500/50 transition-colors">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-brand-500/10 text-brand-500 flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">العنوان</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        شارع الجمهورية، بجوار الكورنيش<br>بورسعيد، مصر
+                    </p>
+                </div>
+
+                <!-- ساعات العمل -->
+                <div class="bg-dark-900 border border-gray-800 rounded-2xl p-6 text-center hover:border-brand-500/50 transition-colors">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-brand-500/10 text-brand-500 flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">ساعات العمل</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        يومياً من الساعة 12:00 ظهراً<br>حتى 2:00 صباحاً
+                    </p>
+                </div>
+
+                <!-- الهاتف -->
+                <div class="bg-dark-900 border border-gray-800 rounded-2xl p-6 text-center hover:border-brand-500/50 transition-colors">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-brand-500/10 text-brand-500 flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-solid fa-phone-volume"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">اتصل بنا</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed" dir="ltr">
+                        +20 100 123 4567<br>
+                        <span class="text-brand-500 font-semibold">متاح أيضاً على واتساب</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر (Footer) -->
+    <footer class="bg-dark-900 border-t border-gray-800 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-utensils text-brand-500"></i>
+                <span class="font-bold text-white text-lg">مذاق<span class="text-brand-500">نا</span></span>
+            </div>
+            <p class="text-gray-400 text-sm text-center">
+                © 2026 جميع الحقوق محفوظة لمطعم ومقهى مذاقنا.
+            </p>
+            <div class="flex items-center gap-3">
+                <a href="#" class="w-9 h-9 rounded-lg bg-dark-800 hover:bg-brand-600 text-gray-300 hover:text-white flex items-center justify-center transition-colors" aria-label="فيسبوك">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+                <a href="#" class="w-9 h-9 rounded-lg bg-dark-800 hover:bg-brand-600 text-gray-300 hover:text-white flex items-center justify-center transition-colors" aria-label="انستغرام">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="#" class="w-9 h-9 rounded-lg bg-dark-800 hover:bg-brand-600 text-gray-300 hover:text-white flex items-center justify-center transition-colors" aria-label="واتساب">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- خلفية سلة المشتريات (Backdrop) -->
+    <div id="cart-backdrop" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden transition-opacity"></div>
+
+    <!-- سلة المشتريات الجانبية (Slide-over Cart Drawer) -->
+    <aside id="cart-drawer" class="fixed top-0 left-0 h-full w-full max-w-md bg-dark-900 border-r border-gray-800 z-50 transform -translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+        <!-- رأس السلة -->
+        <div class="flex items-center justify-between p-5 border-b border-gray-800">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-brand-600/20 text-brand-500 flex items-center justify-center">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold text-white">سلة المشتريات</h3>
+                    <p class="text-xs text-gray-400" id="cart-drawer-subtitle">0 عناصر في السلة</p>
+                </div>
+            </div>
+            <button id="close-cart-btn" class="p-2 rounded-lg text-gray-400 hover:text-white hover:bg-dark-800 transition-colors" aria-label="إغلاق السلة">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+        </div>
+
+        <!-- محتوى السلة -->
+        <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-4">
+            <!-- يتم توليد العناصر بواسطة JavaScript -->
+        </div>
+
+        <!-- أسفل السلة (الإجمالي وزر الطلب) -->
+        <div class="p-5 border-t border-gray-800 bg-dark-950/60">
+            <div class="flex items-center justify-between mb-4">
+                <span class="text-gray-400 font-semibold">الإجمالي الفرعي</span>
+                <span class="text-2xl font-extrabold text-brand-500" id="cart-total">0 ج.م</span>
+            </div>
+            <button id="checkout-btn" class="w-full py-3.5 rounded-xl bg-brand-600 hover:bg-brand-500 disabled:bg-gray-700 disabled:text-gray-400 text-white font-bold text-base shadow-lg transition-all flex items-center justify-center gap-2" disabled>
+                <span>إتمام الطلب</span>
+                <i class="fa-solid fa-check-circle"></i>
+            </button>
+        </div>
+    </aside>
+
+    <!-- نافذة إتمام الطلب (Checkout Modal) -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+        <div class="fixed inset-0 bg-black/80 backdrop-blur-sm" id="checkout-backdrop"></div>
+        <div class="relative bg-dark-900 border border-gray-800 rounded-3xl w-full max-w-md p-6 shadow-2xl z-10">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-green-500 text-2xl"></i>
+                    <span>إتمام الطلب عبر واتساب</span>
+                </h3>
+                <button id="close-checkout-btn" class="p-2 rounded-lg text-gray-400 hover:text-white hover:bg-dark-800">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <form id="checkout-form" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-semibold text-gray-300 mb-1.5">الاسم الكامل</label>
+                    <input type="text" id="customer-name" required placeholder="مثال: أحمد محمد" class="w-full px-4 py-3 rounded-xl bg-dark-800 border border-gray-700 text-white focus:outline-none focus:border-brand-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-300 mb-1.5">رقم الهاتف</label>
+                    <input type="tel" id="customer-phone" required placeholder="01000000000" dir="ltr" class="w-full px-4 py-3 rounded-xl bg-dark-800 border border-gray-700 text-white text-right focus:outline-none focus:border-brand-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-300 mb-1.5">العنوان بالتفصيل</label>
+                    <textarea id="customer-address" required rows="2" placeholder="الشارع، رقم العمارة، الدور..." class="w-full px-4 py-3 rounded-xl bg-dark-800 border border-gray-700 text-white focus:outline-none focus:border-brand-500"></textarea>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-300 mb-1.5">ملاحظات إضافية (اختياري)</label>
+                    <input type="text" id="customer-notes" placeholder="مثال: بدون بصل، صوص زيادة..." class="w-full px-4 py-3 rounded-xl bg-dark-800 border border-gray-700 text-white focus:outline-none focus:border-brand-500">
+                </div>
+
+                <div class="pt-2">
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-green-600 hover:bg-green-500 text-white font-bold text-base shadow-lg transition-all flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        <span>إرسال الطلب الآن</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- رسالة إشعار (Toast Notification) -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-dark-800 border border-brand-500/50 text-white px-5 py-3 rounded-xl shadow-2xl flex items-center gap-3">
+            <i class="fa-solid fa-circle-check text-brand-500 text-lg"></i>
+            <span id="toast-message" class="text-sm font-semibold">تمت الإضافة إلى السلة</span>
+        </div>
+    </div>
+
+    <!-- الكود البرمجي التفاعلي (JavaScript) -->
+    <script>
+        // بيانات أقسام المنيو
+        const categories = [
+            { id: 'all', name: 'الكل', icon: 'fa-border-all' },
+            { id: 'grills', name: 'مشويات', icon: 'fa-fire' },
+            { id: 'burger', name: 'برجر', icon: 'fa-burger' },
+            { id: 'pizza', name: 'بيتزا', icon: 'fa-pizza-slice' },
+            { id: 'appetizers', name: 'مقبلات', icon: 'fa-bowl-food' },
+            { id: 'drinks', name: 'مشروبات', icon: 'fa-mug-hot' }
+        ];
+
+        // بيانات المنتجات (المنيو)
+        const menuItems = [
+            {
+                id: 1,
+                name: 'مشويات مشكلة مذاقنا',
+                category: 'grills',
+                price: 380,
+                desc: 'تشكيلة فاخرة من الكفتة، الشيش طاووق، والريش المشوية على الفحم مع أرز بسمتي وسلطات.',
+                image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 2,
+                name: 'كباب وكفتة على الفحم',
+                category: 'grills',
+                price: 320,
+                desc: 'لحم ضاني متبل بخلطة مذاقنا الخاصة، مشوي بعناية ليحافظ على عصارته ونكهته المميزة.',
+                image: 'https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 3,
+                name: 'دبل تشيز برجر كلاسيك',
+                category: 'burger',
+                price: 195,
+                desc: 'شريحتان من اللحم البقري الصافي، جبن شيدر ذائب، خس طازج، وصوص الباربكيو المدخن.',
+                image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 4,
+                name: 'برجر مشروم سويس',
+                category: 'burger',
+                price: 215,
+                desc: 'قطعة لحم مشوية مغطاة بصوص المشروم الكريمي والجبن السويسري مع خبز البريوش الطازج.',
+                image: 'https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 5,
+                name: 'بيتزا بيبيروني إيطالية',
+                category: 'pizza',
+                price: 230,
+                desc: 'عجينة رقيقة مقرمشة، صوص طماطم طبيعي، جبن موزاريلا غني، وشرائح البيبيروني اللذيذة.',
+                image: 'https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 6,
+                name: 'بيتزا مارجريتا بالريحان',
+                category: 'pizza',
+                price: 170,
+                desc: 'الكلاسيكية الإيطالية الأصيلة مع صوص الطماطم الطازج، موزاريلا، وأوراق الريحان.',
+                image: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 7,
+                name: 'أصابع موزاريلا مقرمشة',
+                category: 'appetizers',
+                price: 95,
+                desc: '6 قطع من جبن الموزاريلا المغلف ببقسماط متبل، تقدم مع صوص المارينارا الدافئ.',
+                image: 'https://images.unsplash.com/photo-1548340748-6d2b7d7da280?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 8,
+                name: 'بطاطس بالجبن والهالبينو',
+                category: 'appetizers',
+                price: 85,
+                desc: 'بطاطس مقلية ذهبية مغطاة بصوص الجبن الشيدر الغني وشرائح الهالبينو الحارة.',
+                image: 'https://images.unsplash.com/photo-1585109649139-366815a0d713?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 9,
+                name: 'آيس سبانيش لاتيه',
+                category: 'drinks',
+                price: 75,
+                desc: 'مزيج مثالي من الإسبريسو الغني، الحليب البارد، والحليب المكثف المحلى.',
+                image: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 10,
+                name: 'موهيتو فراولة ونعناع',
+                category: 'drinks',
+                price: 65,
+                desc: 'مشروب منعش يجمع بين الفراولة الطازجة، أوراق النعناع، الليمون، والصودا الباردة.',
+                image: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80'
+            }
+        ];
+
+        // حالة التطبيق
+        let activeCategory = 'all';
+        let cart = [];
+
+        // عناصر DOM
+        const categoryFiltersEl = document.getElementById('category-filters');
+        const menuGridEl = document.getElementById('menu-grid');
+        const cartBtn = document.getElementById('cart-btn');
+        const closeCartBtn = document.getElementById('close-cart-btn');
+        const cartDrawer = document.getElementById('cart-drawer');
+        const cartBackdrop = document.getElementById('cart-backdrop');
+        const cartItemsEl = document.getElementById('cart-items');
+        const cartCountEl = document.getElementById('cart-count');
+        const cartDrawerSubtitle = document.getElementById('cart-drawer-subtitle');
+        const cartTotalEl = document.getElementById('cart-total');
+        const checkoutBtn = document.getElementById('checkout-btn');
+        const checkoutModal = document.getElementById('checkout-modal');
+        const closeCheckoutBtn = document.getElementById('close-checkout-btn');
+        const checkoutBackdrop = document.getElementById('checkout-backdrop');
+        const checkoutForm = document.getElementById('checkout-form');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        // توليد أزرار الأقسام
+        function renderCategories() {
+            categoryFiltersEl.innerHTML = categories.map(cat => `
+                <button onclick="filterCategory('${cat.id}')" 
+                    class="px-5 py-2.5 rounded-xl font-bold text-sm transition-all flex items-center gap-2 border ${
+                        activeCategory === cat.id 
+                        ? 'bg-brand-600 text-white border-brand-500 shadow-lg shadow-brand-600/25' 
+                        : 'bg-dark-900 text-gray-300 border-gray-800 hover:border-gray-600 hover:text-white'
+                    }">
+                    <i class="fa-solid ${cat.icon}"></i>
+                    <span>${cat.name}</span>
+                </button>
+            `).join('');
+        }
+
+        // تصفية المنتجات حسب القسم
+        window.filterCategory = function(catId) {
+            activeCategory = catId;
+            renderCategories();
+            renderMenu();
+        };
+
+        // توليد بطاقات المنتجات
+        function renderMenu() {
+            const filtered = activeCategory === 'all' 
+                ? menuItems 
+                : menuItems.filter(item => item.category === activeCategory);
+
+            menuGridEl.innerHTML = filtered.map(item => `
+                <div class="bg-dark-900 border border-gray-800 rounded-2xl overflow-hidden group hover:border-brand-500/50 transition-all duration-300 flex flex-col">
+                    <div class="relative h-52 overflow-hidden bg-dark-800">
+                        <img src="${item.image}" 
+                             onerror="this.src='https://placehold.co/600x400/1f2937/ea580c?text=${encodeURIComponent(item.name)}'"
+                             alt="${item.name}" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-3 left-3 bg-dark-950/85 backdrop-blur-md text-brand-500 font-extrabold px-3 py-1 rounded-xl text-sm border border-gray-700/50">
+                            ${item.price} ج.م
+                        </div>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col">
+                        <h3 class="text-lg font-bold text-white mb-2">${item.name}</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-5 flex-1">${item.desc}</p>
+                        <button onclick="addToCart(${item.id})" 
+                            class="w-full py-3 rounded-xl bg-dark-800 hover:bg-brand-600 text-white font-bold text-sm border border-gray-700 hover:border-brand-500 transition-all flex items-center justify-center gap-2 active:scale-95">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>إضافة للسلة</span>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // إضافة منتج للسلة
+        window.addToCart = function(id) {
+            const product = menuItems.find(item => item.id === id);
+            if (!product) return;
+
+            const existing = cart.find(item => item.id === id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+            updateCartUI();
+            showToast(`تمت إضافة "${product.name}" للسلة`);
+        };
+
+        // تغيير كمية المنتج
+        window.changeQty = function(id, delta) {
+            const item = cart.find(i => i.id === id);
+            if (!item) return;
+
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(i => i.id !== id);
+            }
+            updateCartUI();
+        };
+
+        // حذف منتج من السلة
+        window.removeItem = function(id) {
+            cart = cart.filter(i => i.id !== id);
+            updateCartUI();
+        };
+
+        // تحديث واجهة السلة
+        function updateCartUI() {
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            cartCountEl.textContent = totalItems;
+            cartDrawerSubtitle.textContent = `${totalItems} عناصر في السلة`;
+            cartTotalEl.textContent = `${totalPrice} ج.م`;
+            checkoutBtn.disabled = cart.length === 0;
+
+            if (cart.length === 0) {
+                cartItemsEl.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center text-gray-500 py-12">
+                        <i class="fa-solid fa-basket-shopping text-5xl mb-4 text-gray-700"></i>
+                        <p class="font-bold text-gray-300 mb-1">سلتك فارغة حالياً</p>
+                        <p class="text-sm">تصفح المنيو وأضف أطباقك المفضلة!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            cartItemsEl.innerHTML = cart.map(item => `
+                <div class="flex gap-3 bg-dark-800/80 border border-gray-700/60 p-3 rounded-2xl">
+                    <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover flex-shrink-0">
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-start justify-between gap-2">
+                            <h4 class="text-sm font-bold text-white truncate">${item.name}</h4>
+                            <button onclick="removeItem(${item.id})" class="text-gray-500 hover:text-red-500 transition-colors" aria-label="حذف">
+                                <i class="fa-solid fa-trash-can text-xs"></i>
+                            </button>
+                        </div>
+                        <p class="text-brand-500 font-bold text-sm mt-1">${item.price * item.qty} ج.م</p>
+                        <div class="flex items-center gap-2 mt-2">
+                            <button onclick="changeQty(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-dark-900 hover:bg-gray-700 text-white flex items-center justify-center text-xs border border-gray-700">-</button>
+                            <span class="text-sm font-bold text-white w-5 text-center">${item.qty}</span>
+                            <button onclick="changeQty(${item.id}, 1)" class="w-7 h-7 rounded-lg bg-dark-900 hover:bg-gray-700 text-white flex items-center justify-center text-xs border border-gray-700">+</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // فتح وإغلاق السلة
+        function openCart() {
+            cartBackdrop.classList.remove('hidden');
+            cartDrawer.classList.remove('-translate-x-full');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeCart() {
+            cartBackdrop.classList.add('hidden');
+            cartDrawer.classList.add('-translate-x-full');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        cartBtn.addEventListener('click', openCart);
+        closeCartBtn.addEventListener('click', closeCart);
+        cartBackdrop.addEventListener('click', closeCart);
+
+        // فتح وإغلاق نافذة إتمام الطلب
+        checkoutBtn.addEventListener('click', () => {
+            closeCart();
+            checkoutModal.classList.remove('hidden');
+            checkoutModal.classList.add('flex');
+        });
+
+        function closeCheckout() {
+            checkoutModal.classList.add('hidden');
+            checkoutModal.classList.remove('flex');
+        }
+
+        closeCheckoutBtn.addEventListener('click', closeCheckout);
+        checkoutBackdrop.addEventListener('click', closeCheckout);
+
+        // إرسال الطلب عبر واتساب
+        checkoutForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('customer-name').value.trim();
+            const phone = document.getElementById('customer-phone').value.trim();
+            const address = document.getElementById('customer-address').value.trim();
+            const notes = document.getElementById('customer-notes').value.trim();
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            let message = `مرحباً مطعم مذاقنا، أود تأكيد طلب جديد:\n\n`;
+            message += `*الاسم:* ${name}\n`;
+            message += `*الهاتف:* ${phone}\n`;
+            message += `*العنوان:* ${address}\n`;
+            if (notes) message += `*ملاحظات:* ${notes}\n`;
+            message += `\n*تفاصيل الطلب:*\n`;
+            cart.forEach(item => {
+                message += `- ${item.name} × ${item.qty} = ${item.price * item.qty} ج.م\n`;
+            });
+            message += `\n*الإجمالي:* ${totalPrice} ج.م`;
+
+            // رقم واتساب المطعم (يمكن تعديله)
+            const whatsappNumber = '201001234567';
+            const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+
+            closeCheckout();
+            cart = [];
+            updateCartUI();
+            checkoutForm.reset();
+            showToast('تم تجهيز طلبك للإرسال عبر واتساب!');
+        });
+
+        // قائمة الموبايل
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // إشعار Toast
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 2500);
+        }
+
+        // التشغيل الأولي
+        renderCategories();
+        renderMenu();
+        updateCartUI();
+    </script>
+</body>
+</html>
